@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes reveal-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes reveal-right {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  35%,
+  65% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Default state: elements are hidden (duplicates of main header) */
+.animate-reveal-left,
+.animate-reveal-right {
+  opacity: 0;
+  transform: translateX(-30px); /* Start position for left */
+}
+
+.animate-reveal-right {
+  transform: translateX(30px); /* Start position for right */
+}
+
+/* Scroll-driven animations - only work when there's actual scrollable content */
+@supports (animation-timeline: scroll()) {
+  .animate-reveal-left {
+    animation: reveal-left auto ease-out;
+    animation-timeline: scroll();
+    animation-range: 100px 150px;
+    animation-fill-mode: both;
+  }
+
+  .animate-reveal-right {
+    opacity: 0;
+    animation: reveal-right auto ease-out;
+    animation-timeline: scroll();
+    animation-range: 100px 150px;
+    animation-fill-mode: both;
+  }
+}
+
+/* Fallback for browsers that don't support scroll-driven animations but DO support view-timeline */
+@supports not (animation-timeline: scroll()) {
+  @supports (animation-timeline: view()) {
+    .animate-reveal-left,
+    .animate-reveal-right {
+      opacity: 0; /* Keep hidden - these are duplicates */
+    }
+  }
+}
+
+.cycling-item {
+  animation: cycleItems 20s infinite both;
+}
+
+@keyframes cycleItems {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  19% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 217 91% 60%; /* Blue */
+    --accent-foreground: 210 40% 98%; /* Almost white */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 0 0% 0%; /* Pure black for focus rings */
+    --radius: 0.5rem;
+  }
+
+  body {
+    @apply bg-white text-black;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible,
+  [role="button"]:focus-visible {
+    @apply outline-none ring-2 ring-black ring-offset-2;
+  }
+
+  .prose {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      @apply font-semibold text-black;
+    }
+    p,
+    ul,
+    ol,
+    blockquote {
+      @apply text-neutral-800;
+    }
+    a {
+      @apply text-accent font-medium underline decoration-blue-200 underline-offset-2 transition-colors hover:decoration-accent;
+    }
+    strong {
+      @apply font-semibold text-black;
+    }
+    code {
+      @apply bg-neutral-100 text-black px-1 py-0.5 rounded-sm text-sm;
+    }
+    pre {
+      @apply bg-neutral-100 p-4 rounded-md overflow-x-auto;
+    }
+    blockquote {
+      @apply border-l-4 border-neutral-300 pl-4 italic;
+    }
+  }
+}
